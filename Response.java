@@ -5,13 +5,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
-/**
- * Immutable value object representing an anonymous student feedback submission.
- * Enforces Section 8 Anonymity Design: stores a random UUID, the session ID,
- * an optional date-only submission date (never a high-precision timestamp),
- * and an unmodifiable list of {@link Answer} objects. Zero student, device,
- * IP, or access-code references are permitted.
- */
+// Immutable value object representing an anonymous student feedback submission.
+
 public final class Response {
 
     private final String id;
@@ -35,26 +30,14 @@ public final class Response {
         this.answers = List.copyOf(answers);
     }
 
-    /**
-     * Creates a new anonymous response with a freshly generated UUID and the current date.
-     *
-     * @param sessionId feedback session identifier
-     * @param answers   submitted answers
-     * @return immutable {@link Response}
-     */
+    // Creates a new anonymous response with a freshly generated UUID and the current date.
+    
     public static Response anonymous(Long sessionId, List<Answer> answers) {
         return new Response(UUID.randomUUID().toString(), sessionId, LocalDate.now(), answers);
     }
 
-    /**
-     * Reconstructs an existing immutable response from persistence storage.
-     *
-     * @param id             non-sequential response UUID
-     * @param sessionId      feedback session identifier
-     * @param submissionDate optional date-only submission date
-     * @param answers        unmodifiable list of answers
-     * @return immutable {@link Response}
-     */
+    // Reconstructs an existing immutable response from persistence storage.
+    
     public static Response of(String id, Long sessionId, LocalDate submissionDate, List<Answer> answers) {
         return new Response(id, sessionId, submissionDate, answers);
     }
