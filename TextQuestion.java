@@ -3,17 +3,14 @@ package com.sliit.companyg.feedback.domain;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Free-text comment question.
- * Polymorphically collects non-blank anonymous comments without identifying metadata.
- */
+// Free-text comment question.
+
 public class TextQuestion extends Question {
 
     private int maxLength;
 
-    /**
-     * Creates a free-text question with a default maximum length of 1000 characters.
-     */
+    // Creates a free-text question with a default maximum length of 1000 characters.
+     
     public TextQuestion(
             Long id,
             String sectionName,
@@ -24,11 +21,8 @@ public class TextQuestion extends Question {
         this(id, sectionName, questionText, mandatory, displayOrder, active, 1000);
     }
 
-    /**
-     * Creates a free-text question with a configurable character limit.
-     *
-     * @param maxLength positive maximum character length
-     */
+    // Creates a free-text question with a configurable character limit.
+     
     public TextQuestion(
             Long id,
             String sectionName,
@@ -45,11 +39,8 @@ public class TextQuestion extends Question {
         return maxLength;
     }
 
-    /**
-     * Sets the maximum allowed comment length.
-     *
-     * @param maxLength positive integer length limit
-     */
+    // Sets the maximum allowed comment length.
+     
     public final void setMaxLength(int maxLength) {
         if (maxLength <= 0) {
             throw new IllegalArgumentException("maxLength must be positive");
