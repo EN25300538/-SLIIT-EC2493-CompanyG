@@ -2,10 +2,8 @@ package com.sliit.companyg.feedback.domain;
 
 import java.util.Objects;
 
-/**
- * Immutable value object representing a single student answer to one question.
- * Contains no student, device, or access-code identifiers.
- */
+//Immutable value object representing a single student answer to one question.
+
 public final class Answer {
 
     private final Long questionId;
@@ -23,24 +21,14 @@ public final class Answer {
         this.textValue = textValue == null ? null : textValue.trim();
     }
 
-    /**
-     * Creates an immutable answer for a rating-scale question.
-     *
-     * @param questionId  target question identifier
-     * @param ratingValue numeric rating value
-     * @return immutable {@link Answer}
-     */
+    // Creates an immutable answer for a rating-scale question.
+    
     public static Answer ofRating(Long questionId, int ratingValue) {
         return new Answer(questionId, ratingValue, null, null);
     }
 
-    /**
-     * Creates an immutable answer for a multiple-choice question.
-     *
-     * @param questionId     target question identifier
-     * @param selectedOption selected option text
-     * @return immutable {@link Answer}
-     */
+    //Creates an immutable answer for a multiple-choice question.
+     
     public static Answer ofMultipleChoice(Long questionId, String selectedOption) {
         if (selectedOption == null || selectedOption.isBlank()) {
             throw new IllegalArgumentException("selectedOption must not be blank");
@@ -48,26 +36,14 @@ public final class Answer {
         return new Answer(questionId, null, selectedOption, null);
     }
 
-    /**
-     * Creates an immutable answer for a free-text question.
-     *
-     * @param questionId target question identifier
-     * @param textValue  free-text comment (may be empty if optional)
-     * @return immutable {@link Answer}
-     */
+    // Creates an immutable answer for a free-text question.
+     
     public static Answer ofText(Long questionId, String textValue) {
         return new Answer(questionId, null, null, textValue);
     }
 
-    /**
-     * Reconstructs an immutable {@link Answer} from persistence fields.
-     *
-     * @param questionId     target question identifier
-     * @param ratingValue    rating value if rating question, otherwise null
-     * @param selectedOption selected option if multiple choice, otherwise null
-     * @param textValue      text comment if text question, otherwise null
-     * @return immutable {@link Answer}
-     */
+    //Reconstructs an immutable {@link Answer} from persistence fields.
+     
     public static Answer of(Long questionId, Integer ratingValue, String selectedOption, String textValue) {
         return new Answer(questionId, ratingValue, selectedOption, textValue);
     }
@@ -88,11 +64,8 @@ public final class Answer {
         return textValue;
     }
 
-    /**
-     * Returns true if all answer payload fields are null or blank.
-     *
-     * @return true when no answer content was provided
-     */
+    // Returns true if all answer payload fields are null or blank.
+     
     public boolean isEmpty() {
         return ratingValue == null
                 && (selectedOption == null || selectedOption.isBlank())
