@@ -20,11 +20,6 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/**
- * Analyses anonymous free-text comments for keyword frequency and basic
- * positive/negative/neutral sentiment tagging using a custom word list
- * ({@code sentiment-words.txt}).
- */
 @Service
 public class CommentAnalyzer {
 
