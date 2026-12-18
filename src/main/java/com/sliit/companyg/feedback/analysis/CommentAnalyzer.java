@@ -48,8 +48,6 @@ public class CommentAnalyzer {
 
     /**
      * Loads positive and negative word lists from a classpath resource.
-     *
-     * @param classpathResource resource path (e.g., {@code "sentiment-words.txt"})
      */
     public CommentAnalyzer(String classpathResource) {
         Set<String> pos = new HashSet<>();
@@ -69,9 +67,6 @@ public class CommentAnalyzer {
 
     /**
      * Analyses anonymous comments, returning keyword frequencies and sentiment tags.
-     *
-     * @param comments raw anonymous comment strings
-     * @return immutable {@link CommentSummary}
      */
     public CommentSummary analyze(List<String> comments) {
         if (comments == null || comments.isEmpty()) {
