@@ -3,10 +3,8 @@ package com.sliit.companyg.feedback.domain;
 import java.util.List;
 import java.util.Objects;
 
-/**
- * Abstract base class representing a feedback form question.
- * Subclasses implement type-specific validation and polymorphic analysis.
- */
+//Abstract base class representing a feedback form question.
+
 public abstract class Question {
 
     private Long id;
@@ -16,16 +14,8 @@ public abstract class Question {
     private int displayOrder;
     private boolean active;
 
-    /**
-     * Constructs a question with validated core attributes.
-     *
-     * @param id           database identifier (may be null before persistence)
-     * @param sectionName  logical section heading (e.g., "Teaching & Delivery")
-     * @param questionText prompt displayed to students
-     * @param mandatory    whether an answer is required for submission
-     * @param displayOrder non-negative display order within the form
-     * @param active       whether the question is currently active
-     */
+    // Constructs a question with validated core attributes.
+    
     protected Question(
             Long id,
             String sectionName,
@@ -41,35 +31,20 @@ public abstract class Question {
         this.active = active;
     }
 
-    /**
-     * Returns the concrete question type.
-     *
-     * @return {@link QuestionType}
-     */
+    // Returns the concrete question type.
+     
     public abstract QuestionType getQuestionType();
 
-    /**
-     * Validates whether the given answer conforms to this question's constraints.
-     *
-     * @param answer candidate student answer (may be null)
-     * @return true if valid for this question (respecting {@link #isMandatory()})
-     */
+    //Validates whether the given answer conforms to this question's constraints.
+    
     public abstract boolean isValidAnswer(Answer answer);
 
-    /**
-     * Polymorphically analyses all answers belonging to this question.
-     *
-     * @param answers collection of answers (may contain answers for other questions)
-     * @return immutable {@link QuestionAnalysis} summary
-     */
+    // Polymorphically analyses all answers belonging to this question.
+   
     public abstract QuestionAnalysis analyze(List<Answer> answers);
 
-    /**
-     * Filters the supplied answer list down to non-null answers targeting this question's ID.
-     *
-     * @param answers input answers (may be null)
-     * @return matching answers in encounter order
-     */
+    // Filters the supplied answer list down to non-null answers targeting this question's ID.
+    
     protected List<Answer> filterMatchingAnswers(List<Answer> answers) {
         if (answers == null || answers.isEmpty() || id == null) {
             return List.of();
