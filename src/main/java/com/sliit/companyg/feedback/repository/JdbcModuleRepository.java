@@ -6,9 +6,7 @@ import org.springframework.stereotype.Repository;
 import java.sql.SQLException;
 import java.util.Objects;
 
-/**
- * JDBC implementation of {@link ModuleRepository} backed by SQLite.
- */
+
 @Repository
 public class JdbcModuleRepository implements ModuleRepository {
 
