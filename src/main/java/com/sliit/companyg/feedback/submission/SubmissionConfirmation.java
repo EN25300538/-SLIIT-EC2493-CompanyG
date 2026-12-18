@@ -3,10 +3,8 @@ package com.sliit.companyg.feedback.submission;
 import java.time.LocalDate;
 import java.util.Objects;
 
-/**
- * Immutable confirmation returned to a student after anonymous feedback submission.
- * Contains zero student-identifying information and zero access-code or response IDs.
- */
+// Stores a confirmation message after feedback submission without including student details.
+
 public final class SubmissionConfirmation {
 
     private final String message;
