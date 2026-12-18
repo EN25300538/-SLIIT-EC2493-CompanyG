@@ -18,13 +18,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 
-/**
- * Handles anonymous student feedback submission.
- * Validates mandatory and optional answers against the session's question set,
- * enforces single submission per access code via {@link AccessCodeService},
- * persists the {@link Response} with no identity metadata, and returns an
- * anonymous {@link SubmissionConfirmation}.
- */
+// This method checks the answers, prevents multiple submissions using the same access code, and saves feedback anonymously.
 @Service
 public class FeedbackSubmissionService {
 
@@ -41,28 +35,15 @@ public class FeedbackSubmissionService {
         this.responseRepository = Objects.requireNonNull(responseRepository, "responseRepository must not be null");
     }
 
-    /**
-     * Submits anonymous feedback for {@code sessionId} using the current date.
-     *
-     * @param sessionId  target feedback session ID
-     * @param accessCode single-use access code
-     * @param answers    submitted answers
-     * @return anonymous {@link SubmissionConfirmation}
-     */
+    // Submits anonymous feedback for the given session using the current date.
+    
     @Transactional
     public SubmissionConfirmation submitFeedback(Long sessionId, String accessCode, List<Answer> answers) {
         return submitFeedback(sessionId, accessCode, answers, LocalDate.now());
     }
 
-    /**
-     * Submits anonymous feedback for {@code sessionId} on {@code submissionDate}.
-     *
-     * @param sessionId      target feedback session ID
-     * @param accessCode     single-use access code
-     * @param answers        submitted answers
-     * @param submissionDate date-only submission date (never a precise timestamp)
-     * @return anonymous {@link SubmissionConfirmation}
-     */
+    // Submits anonymous feedback for the given session on the specified date.
+    
     @Transactional
     public SubmissionConfirmation submitFeedback(
             Long sessionId,
