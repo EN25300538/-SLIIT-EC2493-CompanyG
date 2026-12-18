@@ -5,17 +5,14 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Single-selection multiple-choice question with a fixed list of valid options.
- * Polymorphically computes option counts and percentage breakdown.
- */
+//Single-selection multiple-choice question with a fixed list of valid options.
+
 public class MultipleChoiceQuestion extends Question {
 
     private List<String> options;
 
-    /**
-     * Creates a multiple-choice question with a non-empty list of allowed options.
-     */
+    // Creates a multiple-choice question with a non-empty list of allowed options.
+     
     public MultipleChoiceQuestion(
             Long id,
             String sectionName,
@@ -28,21 +25,14 @@ public class MultipleChoiceQuestion extends Question {
         setOptions(options);
     }
 
-    /**
-     * Returns an unmodifiable view of the configured answer options.
-     *
-     * @return immutable list of option strings
-     */
+    // Returns an unmodifiable view of the configured answer options.
+  
     public List<String> getOptions() {
         return options;
     }
 
-    /**
-     * Replaces the allowed options list after validating that it is non-empty
-     * and contains no blank entries.
-     *
-     * @param options non-empty list of option labels
-     */
+    // Replaces the allowed options list after validating that it is non-empty
+     
     public final void setOptions(List<String> options) {
         if (options == null || options.isEmpty()) {
             throw new IllegalArgumentException("MultipleChoiceQuestion requires at least one option");
