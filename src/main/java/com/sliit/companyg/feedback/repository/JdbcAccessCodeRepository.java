@@ -14,10 +14,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
-/**
- * JDBC implementation of {@link AccessCodeRepository} backed by SQLite.
- * Maintains strict separation from responses per Section 8 Anonymity Design.
- */
+
 @Repository
 public class JdbcAccessCodeRepository implements AccessCodeRepository {
 
