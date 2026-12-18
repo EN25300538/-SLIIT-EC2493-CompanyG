@@ -5,19 +5,15 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Numeric rating-scale question (default 1 to 5).
- * Polymorphically computes count, mean, median, mode(s), sample standard deviation,
- * and rating distribution.
- */
+// Numeric rating-scale question (default 1 to 5).
+
 public class RatingQuestion extends Question {
 
     private int minRating;
     private int maxRating;
 
-    /**
-     * Creates a rating question with the standard 1-5 scale.
-     */
+    // Creates a rating question with the standard 1-5 scale.
+     
     public RatingQuestion(
             Long id,
             String sectionName,
@@ -28,12 +24,8 @@ public class RatingQuestion extends Question {
         this(id, sectionName, questionText, mandatory, displayOrder, active, 1, 5);
     }
 
-    /**
-     * Creates a rating question with custom inclusive rating bounds.
-     *
-     * @param minRating minimum allowed rating (must be >= 1)
-     * @param maxRating maximum allowed rating (must be > minRating)
-     */
+    //Creates a rating question with custom inclusive rating bounds.
+    
     public RatingQuestion(
             Long id,
             String sectionName,
@@ -55,12 +47,8 @@ public class RatingQuestion extends Question {
         return maxRating;
     }
 
-    /**
-     * Updates the inclusive rating scale bounds after validation.
-     *
-     * @param minRating minimum allowed rating (>= 1)
-     * @param maxRating maximum allowed rating (> minRating)
-     */
+    // Updates the inclusive rating scale bounds after validation.
+    
     public final void setRatingBounds(int minRating, int maxRating) {
         if (minRating < 1 || maxRating <= minRating) {
             throw new IllegalArgumentException(
