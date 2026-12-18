@@ -22,9 +22,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
-/**
- * JDBC implementation of {@link SessionRepository} backed by SQLite.
- */
+
 @Repository
 public class JdbcSessionRepository implements SessionRepository {
 
