@@ -17,16 +17,7 @@ public class Lecturer {
     private String department;
     private boolean active;
 
-    /**
-     * Constructs a lecturer with validated identity and email address.
-     *
-     * @param id         database identifier (null before persistence)
-     * @param staffId    institutional staff identifier
-     * @param fullName   lecturer full name including title
-     * @param email      institutional email used for report delivery
-     * @param department academic department
-     * @param active     whether the lecturer is active
-     */
+
     public Lecturer(Long id, String staffId, String fullName, String email, String department, boolean active) {
         this.id = id;
         setStaffId(staffId);
