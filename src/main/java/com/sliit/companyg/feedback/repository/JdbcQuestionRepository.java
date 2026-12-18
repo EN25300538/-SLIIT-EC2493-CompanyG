@@ -21,9 +21,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
-/**
- * JDBC implementation of {@link QuestionRepository} backed by SQLite.
- */
+
 @Repository
 public class JdbcQuestionRepository implements QuestionRepository {
 
