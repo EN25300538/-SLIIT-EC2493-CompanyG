@@ -15,11 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-/**
- * JDBC implementation of {@link ResponseRepository} backed by SQLite.
- * Strictly enforces Section 8 Anonymity Design: inserts only random UUIDs,
- * session IDs, optional date-only strings, and answers.
- */
+
 @Repository
 public class JdbcResponseRepository implements ResponseRepository {
 
