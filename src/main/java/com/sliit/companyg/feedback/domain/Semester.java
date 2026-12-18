@@ -14,16 +14,7 @@ public class Semester {
     private LocalDate endDate;
     private boolean active;
 
-    /**
-     * Constructs a semester with validated date range.
-     *
-     * @param id        database identifier (null before persistence)
-     * @param code      short semester code (e.g., "2026-S2")
-     * @param name      human-readable semester name
-     * @param startDate inclusive semester start date
-     * @param endDate   inclusive semester end date (must not be before startDate)
-     * @param active    whether this semester is currently active
-     */
+  
     public Semester(Long id, String code, String name, LocalDate startDate, LocalDate endDate, boolean active) {
         this.id = id;
         setCode(code);
@@ -73,12 +64,7 @@ public class Semester {
         return endDate;
     }
 
-    /**
-     * Validates and updates both semester boundary dates together.
-     *
-     * @param startDate non-null start date
-     * @param endDate   non-null end date not before {@code startDate}
-     */
+  
     public final void setDateRange(LocalDate startDate, LocalDate endDate) {
         if (startDate == null || endDate == null) {
             throw new IllegalArgumentException("Semester startDate and endDate must not be null");
