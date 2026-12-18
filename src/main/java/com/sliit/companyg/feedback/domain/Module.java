@@ -12,16 +12,7 @@ public class Module {
     private String department;
     private boolean active;
 
-    /**
-     * Constructs a course module with validated attributes.
-     *
-     * @param id         database identifier (null before persistence)
-     * @param code       unique module code (e.g., "EC2493")
-     * @param name       module title
-     * @param level      academic year level (1 to 4)
-     * @param department owning academic department
-     * @param active     whether the module is active
-     */
+
     public Module(Long id, String code, String name, int level, String department, boolean active) {
         this.id = id;
         setCode(code);
