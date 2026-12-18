@@ -14,12 +14,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-/**
- * Custom statistical calculator written from scratch (per Section 7 constraints).
- * Computes count, mean, median, mode(s), sample standard deviation, and rating
- * distribution for rating questions, option breakdowns for multiple-choice questions,
- * and anonymous comment lists for free-text questions.
- */
 @Component
 public class StatisticsCalculator implements AnalysisStrategy {
 
