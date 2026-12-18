@@ -17,12 +17,7 @@ import java.nio.file.Path;
 import java.util.Objects;
 import java.util.Properties;
 
-/**
- * Central configuration loader for database path, SMTP settings, report directory,
- * and the minimum-response anonymity threshold.
- * Supports both Spring {@link Environment} injection and standalone {@link Properties}
- * or file-based loading for CLI/unit testing.
- */
+
 @Configuration
 public class AppConfig {
 
@@ -46,11 +41,7 @@ public class AppConfig {
     private final boolean smtpStartTls;
     private final int smtpMaxRetries;
 
-    /**
-     * Spring-managed constructor reading properties from {@link Environment}.
-     *
-     * @param env Spring environment bound to {@code application.properties}
-     */
+
     @Autowired
     public AppConfig(Environment env) {
         this(
@@ -68,9 +59,7 @@ public class AppConfig {
         );
     }
 
-    /**
-     * Constructs an {@code AppConfig} with explicit validated settings.
-     */
+  
     public AppConfig(
             String dbPath,
             int minimumResponseThreshold,
@@ -118,13 +107,7 @@ public class AppConfig {
         this.smtpMaxRetries = smtpMaxRetries;
     }
 
-    /**
-     * Loads configuration from an external {@code .properties} file.
-     *
-     * @param propertiesPath path to the properties file
-     * @return validated {@link AppConfig}
-     * @throws IOException if the file cannot be read
-     */
+
     public static AppConfig load(Path propertiesPath) throws IOException {
         Objects.requireNonNull(propertiesPath, "propertiesPath must not be null");
         Properties props = new Properties();
@@ -134,13 +117,7 @@ public class AppConfig {
         return fromProperties(props);
     }
 
-    /**
-     * Loads configuration from a classpath resource such as {@code application.properties}.
-     *
-     * @param resourceName classpath resource path
-     * @return validated {@link AppConfig}
-     * @throws IOException if the resource cannot be found or read
-     */
+
     public static AppConfig loadFromClasspath(String resourceName) throws IOException {
         Objects.requireNonNull(resourceName, "resourceName must not be null");
         Properties props = new Properties();
@@ -153,12 +130,7 @@ public class AppConfig {
         return fromProperties(props);
     }
 
-    /**
-     * Parses an {@link AppConfig} from a {@link Properties} instance.
-     *
-     * @param props key-value configuration properties
-     * @return validated {@link AppConfig}
-     */
+
     public static AppConfig fromProperties(Properties props) {
         Objects.requireNonNull(props, "props must not be null");
         return new AppConfig(
@@ -199,12 +171,7 @@ public class AppConfig {
         return Integer.parseInt(resolved);
     }
 
-    /**
-     * Creates a SQLite {@link DataSource} with foreign keys enforced on every connection
-     * and ensures the schema is initialized.
-     *
-     * @return configured SQLite {@link DataSource}
-     */
+
     @Bean
     public DataSource dataSource() {
         ensureDbParentDirectoryExists();
@@ -219,22 +186,14 @@ public class AppConfig {
         return dataSource;
     }
 
-    /**
-     * Executes {@code schema.sql} against the provided {@link DataSource}.
-     *
-     * @param dataSource target SQLite data source
-     */
+  
     public static void initializeSchema(DataSource dataSource) {
         ResourceDatabasePopulator populator = new ResourceDatabasePopulator();
         populator.addScript(new ClassPathResource("schema.sql"));
         populator.execute(dataSource);
     }
 
-    /**
-     * Executes both {@code schema.sql} and {@code seed.sql} against the provided {@link DataSource}.
-     *
-     * @param dataSource target SQLite data source
-     */
+
     public static void initializeWithSeedData(DataSource dataSource) {
         ResourceDatabasePopulator populator = new ResourceDatabasePopulator();
         populator.addScript(new ClassPathResource("schema.sql"));
