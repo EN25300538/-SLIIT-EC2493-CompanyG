@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <title>Admin Panel</title>
+</head>
+<body class="bg-light">
+<div class="container mt-4 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3>Administrator Dashboard</h3>
+        <div>
+            <a th:href="@{/admin/qr}" class="btn btn-outline-primary btn-sm">QR &amp; Codes</a>
+            <a th:href="@{/dean/review}" class="btn btn-outline-secondary btn-sm">Dean Portal</a>
+            <a th:href="@{/logout}" class="btn btn-outline-danger btn-sm">Logout</a>
+        </div>
+    </div>
+
+    <div class="alert alert-success" th:if="${message}" th:text="${message}"></div>
+    <div class="alert alert-warning" th:if="${error}" th:text="${error}"></div>
+
+    <!-- Modules and Lecturers -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <div class="card p-3 h-100">
+                <h5>Modules</h5>
+                <div class="table-responsive">
+                    <table class="table table-sm table-striped mb-0">
+                        <thead><tr><th>Code</th><th>Name</th><th>Level</th><th></th></tr></thead>
+                        <tbody>
+                        <tr th:if="${#lists.isEmpty(modules)}">
+                            <td colspan="4" class="text-center text-muted">No modules available.</td>
+                        </tr>
+                        <tr th:each="m : ${modules}">
+                            <td th:text="${m.code}">EC2493</td>
+                            <td th:text="${m.name}">Module name</td>
+                            <td th:text="${m.level}">2</td>
+                            <td class="text-end">
+                                <form th:action="@{'/admin/modules/' + ${m.id} + '/delete'}" method="post">
+                                    <button type="submit" class="btn btn-danger btn-sm"
+                                            onclick="return confirm('Delete this module?');">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card p-3 h-100">
+                <h5>Lecturers (LICs)</h5>
+                <div class="table-responsive">
+                    <table class="table table-sm table-striped mb-0">
+                        <thead><tr><th>Staff ID</th><th>Name</th><th>Email</th><th></th></tr></thead>
+                        <tbody>
+                        <tr th:if="${#lists.isEmpty(lecturers)}">
+                            <td colspan="4" class="text-center text-muted">No lecturers available.</td>
+                        </tr>
+                        <tr th:each="l : ${lecturers}">
+                            <td th:text="${l.staffId}">SLIIT-LIC-101</td>
+                            <td th:text="${l.fullName}">Lecturer name</td>
+                            <td th:text="${l.email}">lic@sliit.example.lk</td>
+                            <td class="text-end">
+                                <form th:action="@{'/admin/lecturers/' + ${l.id} + '/delete'}" method="post">
+                                    <button type="submit" class="btn btn-danger btn-sm"
+                                            onclick="return confirm('Delete this lecturer?');">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sessions Table -->
+    <div class="card p-3 mb-4">
+        <h5>Feedback Sessions</h5>
+        <div class="table-responsive">
+            <table class="table table-sm table-striped">
+                <thead>
+                <tr>
+                    <th>ID</th><th>Title</th><th>Module</th><th>LIC</th><th>Window</th><th>Enrolment</th><th>Status</th><th>Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="s : ${sessions}">
+                    <td th:text="${s.id}">1</td>
+                    <td th:text="${s.title}">Title</td>
+                    <td th:text="${s.module.code}">EC2493</td>
+                    <td th:text="${s.lecturer.fullName}">LIC</td>
+                    <td th:text="${s.openDate + ' to ' + s.closeDate}">Dates</td>
+                    <td th:text="${s.enrolmentCount}">40</td>
+                    <td th:text="${s.status}">OPEN</td>
+                    <td>
+                        <div class="d-flex gap-1">
+                            <form th:if="${s.status.name() != 'CLOSED'}" th:action="@{'/admin/sessions/' + ${s.id} + '/close'}" method="post">
+                                <button type="submit" class="btn btn-warning btn-sm">Close &amp; Generate Report</button>
+                            </form>
+                            <form th:action="@{'/admin/sessions/' + ${s.id} + '/delete'}" method="post">
+                                <button type="submit" class="btn btn-danger btn-sm"
+                                        onclick="return confirm('Delete this session?');">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Report Delivery Status -->
+    <div class="card p-3 mb-4">
+        <h5>Generated Reports &amp; Email Delivery Status</h5>
+        <div class="table-responsive">
+            <table class="table table-sm table-striped">
+                <thead>
+                <tr><th>ID</th><th>Session</th><th>File</th><th>Approval</th><th>Delivery</th><th>Attempts</th></tr>
+                </thead>
+                <tbody>
+                <tr th:if="${reports == null or #lists.isEmpty(reports)}">
+                    <td colspan="6" class="text-center text-muted">No reports generated yet.</td>
+                </tr>
+                <tr th:each="r : ${reports}">
+                    <td th:text="${r.id}">1</td>
+                    <td th:text="${r.sessionId}">1</td>
+                    <td th:text="${r.fileName}">Report.pdf</td>
+                    <td th:text="${r.status}">PENDING_APPROVAL</td>
+                    <td th:text="${r.deliveryStatus}">PENDING</td>
+                    <td th:text="${r.deliveryAttempts}">0</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Create Session Form -->
+    <div class="card p-3 mb-4">
+        <h5>Create Feedback Session</h5>
+        <form th:action="@{/admin/sessions}" method="post" class="row g-2">
+            <div class="col-md-4">
+                <select name="moduleId" class="form-select" required>
+                    <option th:each="m : ${modules}" th:value="${m.id}" th:text="${m.code + ' - ' + m.name}"></option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <select name="lecturerId" class="form-select" required>
+                    <option th:each="l : ${lecturers}" th:value="${l.id}" th:text="${l.fullName}"></option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <select name="semesterId" class="form-select" required>
+                    <option th:each="sem : ${semesters}" th:value="${sem.id}" th:text="${sem.code}"></option>
+                </select>
+            </div>
+            <div class="col-md-4"><input type="text" name="title" class="form-control" placeholder="Session Title" required/></div>
+            <div class="col-md-2"><input type="date" name="openDate" class="form-control" required/><div class="form-text small text-muted mt-1">Start Date</div></div>
+            <div class="col-md-2"><input type="date" name="closeDate" class="form-control" required/><div class="form-text small text-muted mt-1">End Date</div></div>
+            <div class="col-md-2"><input type="number" name="enrolmentCount" class="form-control" placeholder="Enrolment" min="1" required/></div>
+            <div class="col-md-2"><button type="submit" class="btn btn-primary w-100">Create</button></div>
+        </form>
+    </div>
+
+    <!-- Add Module / Lecturer -->
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="card p-3">
+                <h6>Add Module</h6>
+                <form th:action="@{/admin/modules}" method="post" class="row g-2">
+                    <div class="col-4"><input type="text" name="code" class="form-control form-control-sm" placeholder="Code" required/></div>
+                    <div class="col-8"><input type="text" name="name" class="form-control form-control-sm" placeholder="Module Name" required/></div>
+                    <div class="col-4"><input type="number" name="level" class="form-control form-control-sm" min="1" max="4" placeholder="Level" required/></div>
+                    <div class="col-5"><input type="text" name="department" class="form-control form-control-sm" placeholder="Department" required/></div>
+                    <div class="col-3"><button type="submit" class="btn btn-secondary btn-sm w-100">Add</button></div>
+                </form>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card p-3">
+                <h6>Add Lecturer (LIC)</h6>
+                <form th:action="@{/admin/lecturers}" method="post" class="row g-2">
+                    <div class="col-4"><input type="text" name="staffId" class="form-control form-control-sm" placeholder="Staff ID" required/></div>
+                    <div class="col-8"><input type="text" name="fullName" class="form-control form-control-sm" placeholder="Full Name" required/></div>
+                    <div class="col-5"><input type="email" name="email" class="form-control form-control-sm" placeholder="LIC Email" required/></div>
+                    <div class="col-4"><input type="text" name="department" class="form-control form-control-sm" placeholder="Department" required/></div>
+                    <div class="col-3"><button type="submit" class="btn btn-secondary btn-sm w-100">Add</button></div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+
+
+
+
