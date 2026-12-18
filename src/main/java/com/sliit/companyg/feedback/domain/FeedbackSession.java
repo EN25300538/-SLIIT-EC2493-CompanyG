@@ -6,10 +6,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
 
-/**
- * Represents a scheduled feedback collection window tied to one {@link Module},
- * one {@link Lecturer} (LIC), and one {@link Semester}.
- */
+
 public class FeedbackSession {
 
     private Long id;
@@ -24,9 +21,7 @@ public class FeedbackSession {
     private String qrToken;
     private List<Question> questions;
 
-    /**
-     * Constructs a feedback session with validated relationships, window dates, and enrolment.
-     */
+
     public FeedbackSession(
             Long id,
             Module module,
@@ -51,13 +46,7 @@ public class FeedbackSession {
         setQuestions(questions);
     }
 
-    /**
-     * Returns true if the session is {@link SessionStatus#OPEN} and {@code date}
-     * falls within [{@code openDate}, {@code closeDate}] inclusive.
-     *
-     * @param date date to evaluate (non-null)
-     * @return true when submissions are allowed on {@code date}
-     */
+  
     public boolean isAcceptingSubmissions(LocalDate date) {
         Objects.requireNonNull(date, "date must not be null");
         return status == SessionStatus.OPEN
@@ -65,26 +54,17 @@ public class FeedbackSession {
                 && !date.isAfter(closeDate);
     }
 
-    /**
-     * Transitions the session to {@link SessionStatus#OPEN}.
-     */
+
     public void open() {
         this.status = SessionStatus.OPEN;
     }
 
-    /**
-     * Transitions the session to {@link SessionStatus#CLOSED}.
-     */
+
     public void close() {
         this.status = SessionStatus.CLOSED;
     }
 
-    /**
-     * Computes percentage response rate against enrolled student count.
-     *
-     * @param responseCount non-negative number of responses received
-     * @return percentage between 0.0 and 100.0 (capped at 100.0)
-     */
+
     public double calculateResponseRate(long responseCount) {
         if (responseCount < 0) {
             throw new IllegalArgumentException("responseCount must be >= 0");
@@ -92,13 +72,7 @@ public class FeedbackSession {
         return Math.min(100.0, (responseCount * 100.0) / enrolmentCount);
     }
 
-    /**
-     * Verifies that the recorded response count meets the configured anonymity threshold.
-     *
-     * @param responseCount    actual response count
-     * @param minimumThreshold configured minimum response threshold
-     * @throws InsufficientResponsesException if {@code responseCount < minimumThreshold}
-     */
+
     public void ensureMinimumResponses(int responseCount, int minimumThreshold) {
         if (responseCount < minimumThreshold) {
             throw new InsufficientResponsesException(
@@ -163,12 +137,7 @@ public class FeedbackSession {
         return closeDate;
     }
 
-    /**
-     * Validates and sets the open and close dates together.
-     *
-     * @param openDate  inclusive opening date
-     * @param closeDate inclusive closing date (not before openDate)
-     */
+
     public final void setWindowDates(LocalDate openDate, LocalDate closeDate) {
         if (openDate == null || closeDate == null) {
             throw new IllegalArgumentException("Session openDate and closeDate must not be null");
