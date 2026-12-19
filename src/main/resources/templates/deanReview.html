@@ -25,23 +25,21 @@
                     <th>Module</th>
                     <th>Semester</th>
                     <th>Status</th>
-                    <th>PDF</th><th>Approve</th><th>Reject</th>
-                    <th>Decision Comment</th>
+                    <th>Approve</th>
+                    <th>Rejection Comment</th>
                 </tr>
                 </thead>
                 <tbody>
                 <tr th:if="${reports == null or #lists.isEmpty(reports)}">
-                    <td colspan="8" class="text-center text-muted">No pending reports awaiting approval right now.</td>
+                    <td colspan="6" class="text-center text-muted">No pending reports awaiting approval right now.</td>
                 </tr>
                 <tr th:each="report : ${reports}">
                     <td th:text="${report.id}">1</td>
                     <td th:text="${report.moduleCode}">EC2493</td>
                     <td th:text="${report.semester}">2026-S2</td>
                     <td th:text="${report.status}">PENDING_APPROVAL</td>
-                    <td><a th:href="@{/dean/reports/{id}/pdf(id=${report.id})}" target="_blank" rel="noopener">View PDF</a></td>
                     <td><input type="checkbox" name="approve" th:value="${report.id}" /></td>
-                    <td><input type="checkbox" th:name="${'reject_' + report.id}" value="true" /></td>
-                    <td><input type="text" th:name="${'comment_' + report.id}" class="form-control form-control-sm" placeholder="Required for decision" /></td>
+                    <td><input type="text" th:name="${'comment_' + report.id}" class="form-control form-control-sm" placeholder="Comment if rejecting" /></td>
                 </tr>
                 </tbody>
             </table>

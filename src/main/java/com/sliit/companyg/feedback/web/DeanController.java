@@ -16,13 +16,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import org.springframework.http.ResponseEntity;
-import org.springframework.http.MediaType;
-import org.springframework.core.io.FileSystemResource;
-import org.springframework.core.io.Resource;
-import org.springframework.web.bind.annotation.PathVariable;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -69,24 +62,6 @@ public class DeanController {
         return "deanReview";
     }
 
-    @GetMapping("/dean/reports/{id}/pdf")
-    public ResponseEntity<Resource> preview(@PathVariable Long id, HttpSession httpSession) {
-        User dean = getAuthenticatedDean(httpSession);
-        if (dean == null) return ResponseEntity.status(401).build();
-        try {
-            Report report = approvalService.getReportForReview(id, dean);
-            if (report.getFilePath() == null) return ResponseEntity.notFound().build();
-            Path path = Path.of(report.getFilePath());
-            if (!Files.isRegularFile(path) || !Files.isReadable(path)) return ResponseEntity.notFound().build();
-            return ResponseEntity.ok().contentType(MediaType.APPLICATION_PDF)
-                    .header("Content-Disposition", "inline")
-                    .header("Cache-Control", "no-store")
-                    .body(new FileSystemResource(path));
-        } catch (IllegalArgumentException ex) {
-            return ResponseEntity.notFound().build();
-        }
-    }
-
     @PostMapping("/dean/review")
     public String processDecisions(
             @RequestParam(required = false) List<Long> approve,
@@ -107,30 +82,17 @@ public class DeanController {
             boolean checked = approve != null && approve.contains(id);
             String comment = allParams.get("comment_" + id);
 
-            boolean rejected = allParams.containsKey("reject_" + id);
-            if (!checked && !rejected) continue;
-            if (checked && rejected) {
-                warnings.add("Choose only one decision for report #" + id);
-                continue;
-            }
-            if (comment == null || comment.isBlank()) {
-                warnings.add("Enter a comment for report #" + id);
-                continue;
-            }
-            try {
-                if (checked) {
-                    approvalService.approveReport(id, dean, comment);
+            if (checked) {
+                try {
+                    approvalService.approveReport(id, dean, "Approved by Dean");
                     approvedCount++;
-                } else {
-                    approvalService.rejectReport(id, dean, comment);
-                    rejectedCount++;
+                } catch (EmailDeliveryException ex) {
+                    approvedCount++;
+                    warnings.add("Report #" + id + " approved, but email delivery failed: " + ex.getMessage());
                 }
-            } catch (EmailDeliveryException ex) {
-                approvedCount++;
-                warnings.add("Report #" + id + " approved, but email delivery failed.");
-            } catch (RuntimeException ex) {
-                warnings.add("Report #" + id + " could not be processed. Check status or server log.");
-                org.slf4j.LoggerFactory.getLogger(DeanController.class).warn("Decision failed for report {}", id, ex);
+            } else if (comment != null && !comment.isBlank()) {
+                approvalService.rejectReport(id, dean, comment);
+                rejectedCount++;
             }
         }
 
@@ -149,7 +111,6 @@ public class DeanController {
         if (user == null) {
             return null;
         }
-        if (!user.isActive() || user.getRole() != UserRole.DEAN) return null;
         authService.requireRole(user, UserRole.DEAN);
         return user;
     }

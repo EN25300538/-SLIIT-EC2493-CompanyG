@@ -25,7 +25,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-
+/**
+ * Handles anonymous student access-code validation, dynamic form rendering,
+ * and anonymous feedback submission (FR1–FR6).
+ */
 @Controller
 public class StudentAccessController {
 
