@@ -25,7 +25,7 @@ INSERT OR IGNORE INTO semesters (id, code, name, start_date, end_date, active) V
 -- 4. Feedback Sessions
 INSERT OR IGNORE INTO feedback_sessions (id, module_id, lecturer_id, semester_id, title, open_date, close_date, enrolment_count, status, qr_token) VALUES
 (1, 1, 1, 2, 'EC2493 End-of-Semester Feedback', '2026-11-16', '2026-11-30', 42, 'CLOSED', 'QR-EC2493-2026S2-END'),
-(2, 2, 2, 2, 'EC2450 End-of-Semester Feedback', '2026-12-01', '2026-12-16', 50, 'OPEN', 'QR-EC2450-2026S2-END'),
+(2, 2, 2, 2, 'EC2450 End-of-Semester Feedback', '2026-12-01', '2027-12-31', 50, 'OPEN', 'QR-EC2450-2026S2-END'),
 (3, 3, 3, 2, 'EC3102 Mid-Semester Feedback', '2026-10-05', '2026-10-15', 30, 'CLOSED', 'QR-EC3102-2026S2-MID');
 
 -- 5. Standard Question Set
