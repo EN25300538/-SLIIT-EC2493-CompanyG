@@ -155,7 +155,7 @@ public class SessionScheduler {
             // Render the same status that the Dean will see.
             report.submitForApproval();
             byte[] pdf = reportGenerator.generateReport(summary, report);
-            reportFileStorage.saveReportVersion(session, report, pdf);
+            reportFileStorage.saveReport(session, report, pdf);
             java.util.function.Supplier<Report> persist = () -> {
                 Report saved = reportRepository.save(report);
                 auditLogRepository.save(AuditLog.of(null, saved.getId(), "scheduler", UserRole.ADMIN,
